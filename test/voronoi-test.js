@@ -129,3 +129,13 @@ it("voronoi returns the expected result (#141)", () => {
   const voronoi = Delaunay.from(points).voronoi([1, 1, 499, 199]);
   assert.deepEqual(Array.from(voronoi.cellPolygons(), (d) => d.length), [7, 5, 5, 5, 6, 5, 5, 5]);
 });
+
+it("small right triangles retain their neighbors and Voronoi cells", () => {
+  for (const s of [1, 2 ** -16, 2 ** -20]) {
+    const delaunay = Delaunay.from([[0, 0], [s, 0], [0, s]]);
+    const voronoi = delaunay.voronoi([0, 0, s, s]);
+    assert.deepStrictEqual([...delaunay.neighbors(0)].sort(), [1, 2]);
+    assert.deepStrictEqual([...voronoi.circumcenters], [s / 2, s / 2]);
+    assert.strictEqual([...voronoi.cellPolygons()].length, 3);
+  }
+});

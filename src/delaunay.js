@@ -20,9 +20,10 @@ function collinear(d) {
     const a = 2 * triangles[i],
           b = 2 * triangles[i + 1],
           c = 2 * triangles[i + 2],
-          cross = (coords[c] - coords[a]) * (coords[b + 1] - coords[a + 1])
-                - (coords[b] - coords[a]) * (coords[c + 1] - coords[a + 1]);
-    if (cross > 1e-10) return false;
+          dx = coords[b] - coords[a], dy = coords[b + 1] - coords[a + 1],
+          ex = coords[c] - coords[a], ey = coords[c + 1] - coords[a + 1],
+          scale = Math.max(dx * dx + dy * dy, ex * ex + ey * ey);
+    if (ex * dy - dx * ey > 1e-10 * Math.min(1, scale)) return false;
   }
   return true;
 }
