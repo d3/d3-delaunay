@@ -39,7 +39,9 @@ export default class Voronoi {
       const ey = y3 - y1;
       const ab = (dx * ey - dy * ex) * 2;
 
-      if (Math.abs(ab) < 1e-9) {
+      const bl = dx * dx + dy * dy;
+      const cl = ex * ex + ey * ey;
+      if (Math.abs(ab) <= 1e-9 * Math.min(1, Math.max(bl, cl))) {
         // For a degenerate triangle, the circumcenter is at the infinity, in a
         // direction orthogonal to the halfedge and away from the “center” of
         // the diagram <bx, by>, defined as the hull’s barycenter.
@@ -53,8 +55,6 @@ export default class Voronoi {
         y = (y1 + y3) / 2 + a * ex;
       } else {
         const d = 1 / ab;
-        const bl = dx * dx + dy * dy;
-        const cl = ex * ex + ey * ey;
         x = x1 + (ey * bl - dy * cl) * d;
         y = y1 + (dx * cl - ex * bl) * d;
       }
