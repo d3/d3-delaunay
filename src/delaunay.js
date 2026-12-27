@@ -187,6 +187,7 @@ export default class Delaunay {
     return buffer && buffer.value();
   }
   renderHull(context) {
+    if (!this.hull.length) return context == null ? null : undefined;
     const buffer = context == null ? context = new Path : undefined;
     const {hull, points} = this;
     const h = hull[0] * 2, n = hull.length;

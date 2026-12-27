@@ -89,6 +89,13 @@ it("delaunay.voronoi() for zero point returns expected values", () => {
   assert.strictEqual(voronoi.render(), null);
 });
 
+it("delaunay.renderHull() skips an empty hull", () => {
+  const delaunay = Delaunay.from([]);
+  assert.strictEqual(delaunay.renderHull(), null);
+  assert.strictEqual(delaunay.render(), null);
+  assert.strictEqual(delaunay.hullPolygon(), null);
+});
+
 it("delaunay.renderPoints() accepts r", () => {
   const delaunay = Delaunay.from([[0, 0]]);
   assert.strictEqual(delaunay.renderPoints(), 'M2,0A2,2,0,1,1,-2,0A2,2,0,1,1,2,0');
